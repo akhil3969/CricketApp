@@ -1,115 +1,55 @@
 import React from 'react'
-import Footer from './Footer'
+import { Link } from 'react-router-dom'
+
+// Short guides for newer fans. Live headlines are on the dashboard's News tab.
+const guides = [
+    {
+        id: 'formats',
+        category: 'Basics',
+        title: 'Test, ODI and T20: the three formats',
+        description:
+            'Test matches last up to five days with two innings per side. One Day Internationals give each team 50 overs, and T20 games just 20 overs each, which makes them the fastest format.',
+    },
+    {
+        id: 'powerplay',
+        category: 'Rules',
+        title: 'What is a powerplay?',
+        description:
+            'In limited-overs cricket the first overs of an innings are a powerplay: only two fielders may stand outside the 30-yard circle, so batters can attack more freely.',
+    },
+    {
+        id: 'dls',
+        category: 'Rules',
+        title: 'How rain-affected matches are decided',
+        description:
+            'When weather cuts overs from a limited-overs match, the Duckworth-Lewis-Stern (DLS) method sets a fair revised target based on the overs and wickets each side has left.',
+    },
+]
 
 function LatestNewsUpdates() {
-
-    const posts = [
-        {
-            id: 1,
-            title: 'Boost your conversion rate',
-            href: '#',
-            description:
-                'Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
-            category: { title: 'Marketing', href: '#' },
-            author: {
-                name: 'Michael Foster',
-                role: 'Co-Founder / CTO',
-                href: '#',
-                imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
-            },
-        },
-        {
-            id: 1,
-            title: 'Boost your conversion rate',
-            href: '#',
-            description:
-                'Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
-            category: { title: 'Marketing', href: '#' },
-            author: {
-                name: 'Michael Foster',
-                role: 'Co-Founder / CTO',
-                href: '#',
-                imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
-            },
-        },
-        {
-            id: 1,
-            title: 'Boost your conversion rate',
-            href: '#',
-            description:
-                'Illo sint voluptas. Error voluptates culpa eligendi. Hic vel totam vitae illo. Non aliquid explicabo necessitatibus unde. Sed exercitationem placeat consectetur nulla deserunt vel. Iusto corrupti dicta.',
-            date: 'Mar 16, 2020',
-            datetime: '2020-03-16',
-            category: { title: 'Marketing', href: '#' },
-            author: {
-                name: 'Michael Foster',
-                role: 'Co-Founder / CTO',
-                href: '#',
-                imageUrl:
-                    'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80',
-            },
-        },
-    ]
-
     return (
-        <>
-            <div className=" bg-gradient-to-br from-blue-50 to-purple-100 bg-cover bg-center py-10 sm:py-16">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="mx-auto max-w-2xl lg:mx-0">
-                        <h2 className="text-base font-bold tracking-tight text-gray-900 md:text-4xl">Latest News Updates</h2>
-                        <p className="mt-2 text-lg leading-8 text-gray-600">
-                            Latest news updates about cricket matches
-                        </p>
-                    </div>
-                    <div className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-                        {posts.map((post) => (
-                            <article key={post.id} className="flex max-w-xl flex-col items-start justify-between">
-                                <div className="flex items-center gap-x-4 text-xs">
-                                    <time dateTime={post.datetime} className="text-gray-500">
-                                        {post.date}
-                                    </time>
-                                    <a
-                                        href={post.category.href}
-                                        className="relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100"
-                                    >
-                                        {post.category.title}
-                                    </a>
-                                </div>
-                                <div className="group relative">
-                                    <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
-                                        <a href={post.href}>
-                                            <span className="absolute inset-0" />
-                                            {post.title}
-                                        </a>
-                                    </h3>
-                                    <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">{post.description}</p>
-                                </div>
-                                <div className="relative mt-8 flex items-center gap-x-4">
-                                    <img src={post.author.imageUrl} alt="" className="h-10 w-10 rounded-full bg-gray-50" />
-                                    <div className="text-sm leading-6">
-                                        <p className="font-semibold text-gray-900">
-                                            <a href={post.author.href}>
-                                                <span className="absolute inset-0" />
-                                                {post.author.name}
-                                            </a>
-                                        </p>
-                                        <p className="text-gray-600">{post.author.role}</p>
-                                    </div>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
+        <div className="bg-gradient-to-br from-blue-50 to-purple-100 py-10 sm:py-16">
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+                <div className="mx-auto max-w-2xl lg:mx-0">
+                    <h2 className="text-base font-bold tracking-tight text-gray-900 md:text-4xl">Cricket Explained</h2>
+                    <p className="mt-2 text-lg leading-8 text-gray-600">
+                        New to the game? Start here. For today's headlines, open the{' '}
+                        <Link to="/dashboard" className="font-semibold text-[#b21a53] hover:underline">live dashboard</Link>.
+                    </p>
+                </div>
+                <div className="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 border-t border-gray-200 pt-10 sm:mt-16 sm:pt-16 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+                    {guides.map((guide) => (
+                        <article key={guide.id} className="flex max-w-xl flex-col items-start">
+                            <span className="rounded-full bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-600">
+                                {guide.category}
+                            </span>
+                            <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900">{guide.title}</h3>
+                            <p className="mt-5 text-sm leading-6 text-gray-600">{guide.description}</p>
+                        </article>
+                    ))}
                 </div>
             </div>
-
-            <Footer />
-        </>
+        </div>
     )
 }
 

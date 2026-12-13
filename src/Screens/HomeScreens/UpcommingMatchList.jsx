@@ -1,6 +1,5 @@
 import React from 'react'
 import backgroundImage from "../Assets/graound-2.jpg"
-import Championship from './Championship'
 
 function UpcommingMatchList() {
 
@@ -72,7 +71,6 @@ function UpcommingMatchList() {
                 </div>
             </div>
 
-            <Championship />
         </>
     )
 }

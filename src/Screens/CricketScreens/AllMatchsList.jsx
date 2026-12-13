@@ -1,93 +1,58 @@
-import React, { useState, useEffect } from 'react'
-import emptyImg from "../Assets/Empty.svg";
+import React from 'react';
+import EmptyState from '../Components/EmptyState';
+import { useCricApi } from '../../api/cricApi';
+import { formatMatchDate, getTeams } from '../../utils/matchUtils';
 
-function AllMatchsList(props) {
-
-    const apiKey = props.myKey;
-    const [allMatchesList, setAllMatchesList] = useState("");
-
-    useEffect(() => {
-        fetch(`https://api.cricapi.com/v1/matches?apikey=${apiKey}&offset=0`)
-            .then(response => response.json())
-            .then(data => {
-                setAllMatchesList(data.data);
-
-            })
-            .catch(error => console.error('Error fetching data:', error));
-    }, [apiKey]);
-
+function TeamRow({ team }) {
     return (
-        <div className='max-w-full h-full gap-4 flex flex-wrap justify-center items-center m-auto z-50'>
-
-            {allMatchesList && allMatchesList.length > 0 ? (
-                allMatchesList.map((match, index) => (
-                    <div key={index} className='w-[300px] h-[230px] mt-5 shadow-md p-2'>
-                        <div className='flex justify-between'>
-                            <p className='text-blue-500 font-normal text-sm'>{match.matchType}</p>
-                            <p className='text-blue-500 font-normal text-sm'>{new Date(match.dateTimeGMT).toLocaleString()}</p>
-                        </div>
-                        <div className='w-full p-2'>
-                            <div className='w-full flex justify-between items-center mt-4'>
-                                <div>
-                                    <p className='text-sm font-normal text-gray-600'>Teams</p>
-                                </div>
-                                <div className='flex'>
-                                    <p className='text-sm font-normal text-gray-600 mr-5'>Runs</p>
-                                    <p className='text-sm font-normal text-gray-600 mr-[16px]'>Overs</p>
-                                    <p className='text-sm font-normal text-gray-600'>Wickets</p>
-                                </div>
-                            </div>
-                            <div className='mt-2 flex justify-between'>
-                                <div className='flex flex-col'>
-                                    <div className='flex'>
-                                        <img className='w-5 h-5 object-fill' src={match.teamInfo && match.teamInfo[0]?.img || "https://t3.ftcdn.net/jpg/02/02/27/68/360_F_202276862_Bl20MC12CxPZAr781Sctf37otHIwSvBU.jpg"} alt="img" />
-                                        <span className='text-gray-600 text-sm font-normal ml-2 w-[60px] truncate'>{match.teamInfo && match.teamInfo[0]?.shortname || match.teams[0]}</span>
-                                    </div>
-                                    <div className='flex mt-5'>
-                                        <img className='w-5 h-5 object-fill' src={match.teamInfo && match.teamInfo[1]?.img || "https://cdn2.vectorstock.com/i/1000x1000/30/46/cricket-team-logo-template-design-vector-46423046.jpg"} alt="" />
-                                        <span className='text-gray-600 text-sm font-normal ml-2 w-[60px] truncate'>{match.teamInfo && match.teamInfo[1]?.shortname || match.teams[1]}</span>
-                                    </div>
-                                </div>
-
-                                {/* <div className='flex flex-col  items-start gap-5'>
-                                <div className='flex'>
-                                    {match.score[0] && (
-                                        <>
-                                            <p className='text-sm font-normal text-gray-600 mr-9'>{match.score[0].r}</p>
-                                            <p className='text-sm font-normal text-gray-600 mr-9'>{match.score[0].o}</p>
-                                            <p className='text-sm font-normal text-gray-600 mr-[23px]'>{match.score[0].w}</p>
-                                        </>
-                                    )}
-
-                                </div>
-                                <div className='flex'>
-                                    {match.score[1] && (
-                                        <>
-                                            <p className='text-sm font-normal text-gray-600'>{match.score[1].r}</p>
-                                            <p className='text-sm font-normal text-gray-600'>{match.score[1].o}</p>
-                                            <p className='text-sm font-normal text-gray-600'>{match.score[1].w}</p>
-
-                                        </>
-                                    )}
-
-                                </div>
-                            </div> */}
-                            </div>
-                            <div className='text-center mt-[25px]'>
-                                <p className='font-normal text-sm text-red-600'>{match.status}</p>
-                            </div>
-                        </div>
-                    </div>
-                ))
-            ) : (
-                <div className='w-full h-full flex flex-col text-center justify-center items-center mt-[15px]'>
-                    <img className='w-auto h-[200px] object-contain' src={emptyImg} alt='' />
-                    <p className='text-gray-700 font-normal text-base'>No Data Available</p>
-                </div>
-            )}
+        <div className='flex items-center justify-between mt-3'>
+            <div className='flex items-center'>
+                <img className='w-5 h-5 object-fill' src={team.img} alt='' />
+                <span className='text-gray-600 text-sm font-normal ml-2 w-[90px] truncate'>{team.shortname}</span>
+            </div>
+            <div className='flex text-sm text-gray-700'>
+                <span className='w-12 text-right'>{team.score ? team.score.r : '-'}</span>
+                <span className='w-12 text-right'>{team.score ? team.score.o : '-'}</span>
+                <span className='w-14 text-right'>{team.score ? team.score.w : '-'}</span>
+            </div>
         </div>
-
-    )
+    );
 }
 
-export default AllMatchsList
+function AllMatchsList() {
+    const { data: matches, loading, error } = useCricApi('matches', { offset: 0 });
+
+    if (!matches || matches.length === 0) {
+        return <EmptyState loading={loading} error={error} />;
+    }
+
+    return (
+        <div className='max-w-full h-full gap-4 flex flex-wrap justify-center items-start m-auto'>
+            {matches.map((match) => (
+                <div key={match.id} className='w-[320px] min-h-[200px] mt-5 shadow-md rounded p-3 flex flex-col'>
+                    <div className='flex justify-between'>
+                        <p className='text-blue-500 font-normal text-sm uppercase'>{match.matchType}</p>
+                        <p className='text-blue-500 font-normal text-sm'>{formatMatchDate(match.dateTimeGMT)}</p>
+                    </div>
+                    <p className='mt-1 text-xs text-gray-500 truncate' title={match.name}>{match.name}</p>
+
+                    <div className='mt-3 flex justify-between text-xs text-gray-500'>
+                        <span>Teams</span>
+                        <div className='flex'>
+                            <span className='w-12 text-right'>Runs</span>
+                            <span className='w-12 text-right'>Overs</span>
+                            <span className='w-14 text-right'>Wickets</span>
+                        </div>
+                    </div>
+                    {getTeams(match).map((team) => (
+                        <TeamRow key={team.name} team={team} />
+                    ))}
+
+                    <p className='mt-auto pt-4 text-center font-normal text-sm text-red-600'>{match.status}</p>
+                </div>
+            ))}
+        </div>
+    );
+}
+
+export default AllMatchsList;

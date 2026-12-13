@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import bgImage from '../Assets/LiveMatchBg.jpg';
-import OurTeam from './OurTeam';
 
 function LiveMatch() {
 
@@ -34,7 +33,6 @@ function LiveMatch() {
                     </main>
                 </div>
             </div>
-            <OurTeam />
         </>
     )
 }

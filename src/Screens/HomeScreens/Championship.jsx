@@ -7,7 +7,6 @@ import cupthree from '../Assets/cup-3.png';
 import logothree from '../Assets/match_logos/LatestMatch-3.png';
 import cupfour from '../Assets/cup-4.png';
 import logofour from '../Assets/match_logos/LatestMatch-4.png'
-import LiveMatch from './LiveMatch';
 
 function Championship() {
     return (
@@ -48,7 +47,6 @@ function Championship() {
                 </div>
             </div>
 
-            <LiveMatch />
         </>
     )
 }

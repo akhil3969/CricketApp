@@ -1,68 +1,49 @@
 import React from 'react'
-import LatestNewsUpdates from './LatestNewsUpdates'
+
+// Sample reviews from app users (fictional names, shown as initials).
+const testimonials = [
+    {
+        quote: 'I check the live dashboard during every match now. The score cards are clean and I can see both teams at a glance without any clutter.',
+        name: 'Arjun Mehta',
+        role: 'Club cricketer, Hyderabad',
+    },
+    {
+        quote: 'The player search is my favourite part. I look up batting and bowling styles before fantasy games, and the series list keeps me on top of every tour.',
+        name: 'Sophie Clarke',
+        role: 'Cricket fan, Melbourne',
+    },
+]
+
+function initials(name) {
+    return name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()
+}
 
 function Testimonials() {
-
     return (
-        <>
-            <section className="bg-white py-7 sm:py-10">
-                <h1 className='mt-5 text-center text-base md:text-[45px] text-graay-800 font-bold'>Testimonials From Our Players </h1>
+        <section className="bg-white py-7 sm:py-10">
+            <h1 className='mt-5 text-center text-base md:text-[45px] text-gray-800 font-bold'>What Our Users Say</h1>
 
-                <div className="mx-auto max-w-7xl px-6 lg:px-8 mt-16">
-                    <div className="mx-auto grid max-w-2xl grid-cols-1 lg:mx-0 lg:max-w-none lg:grid-cols-2">
-                        <div className="flex flex-col pb-10 sm:pb-16 lg:pb-0 lg:pr-8 xl:pr-20">
-                            <img className="h-12 self-start" src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png" alt="" />
-                            <figure className="mt-10 flex flex-auto flex-col justify-between">
-                                <blockquote className="text-lg leading-8 text-gray-900">
-                                    <p>
-                                        “Amet amet eget scelerisque tellus sit neque faucibus non eleifend. Integer eu praesent at a. Ornare
-                                        arcu gravida natoque erat et cursus tortor consequat at. Vulputate gravida sociis enim nullam
-                                        ultricies habitant malesuada lorem ac. Tincidunt urna dui pellentesque sagittis.”
-                                    </p>
-                                </blockquote>
-                                <figcaption className="mt-10 flex items-center gap-x-6">
-                                    <img
-                                        className="h-14 w-14 rounded-full bg-gray-50"
-                                        src="https://static.tnn.in/thumb/msid-105359558,thumbsize-36208,width-1280,height-720,resizemode-75/105359558.jpg"
-                                        alt=""
-                                    />
-                                    <div className="text-base">
-                                        <div className="font-semibold text-gray-900">Rohit Sharma</div>
-                                        <div className="mt-1 text-gray-500">Captain</div>
-                                    </div>
-                                </figcaption>
-                            </figure>
-                        </div>
-                        <div className="flex flex-col border-t border-gray-900/10 pt-10 sm:pt-16 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 xl:pl-20">
-                            <img className="h-12 self-start" src="https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Australia_%28converted%29.svg" alt="" />
-                            <figure className="mt-10 flex flex-auto flex-col justify-between">
-                                <blockquote className="text-lg leading-8 text-gray-900">
-                                    <p>
-                                        “Excepteur veniam labore ullamco eiusmod. Pariatur consequat proident duis dolore nulla veniam
-                                        reprehenderit nisi officia voluptate incididunt exercitation exercitation elit. Nostrud veniam sint
-                                        dolor nisi ullamco.”
-                                    </p>
-                                </blockquote>
-                                <figcaption className="mt-10 flex items-center gap-x-6">
-                                    <img
-                                        className="h-14 w-14 rounded-full bg-gray-50"
-                                        src="https://resources.cricket-australia.pulselive.com/cricket-australia/photo/2023/05/05/3bbc7d49-96d9-40ed-9c18-5cde714e3a64/ra8A71xo.ashx"
-                                        alt=""
-                                    />
-                                    <div className="text-base">
-                                        <div className="font-semibold text-gray-900">Pat Cummins</div>
-                                        <div className="mt-1 text-gray-500">Captain</div>
-                                    </div>
-                                </figcaption>
-                            </figure>
-                        </div>
-                    </div>
+            <div className="mx-auto max-w-7xl px-6 lg:px-8 mt-16">
+                <div className="mx-auto grid max-w-2xl grid-cols-1 gap-y-12 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:gap-x-16">
+                    {testimonials.map((item) => (
+                        <figure key={item.name} className="flex flex-col justify-between">
+                            <blockquote className="text-lg leading-8 text-gray-900">
+                                <p>“{item.quote}”</p>
+                            </blockquote>
+                            <figcaption className="mt-10 flex items-center gap-x-6">
+                                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f3e7e9] text-lg font-semibold text-[#b21a53]">
+                                    {initials(item.name)}
+                                </span>
+                                <div className="text-base">
+                                    <div className="font-semibold text-gray-900">{item.name}</div>
+                                    <div className="mt-1 text-gray-500">{item.role}</div>
+                                </div>
+                            </figcaption>
+                        </figure>
+                    ))}
                 </div>
-            </section>
-
-
-            <LatestNewsUpdates />
-        </>
+            </div>
+        </section>
     )
 }
 

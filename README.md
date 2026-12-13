@@ -1,70 +1,96 @@
-# Getting Started with Create React App
+# Live Cricket
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React web app for following cricket: live and recent match scores, series, player profiles and news, with user accounts powered by Firebase.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Home page**: banner, recent results, upcoming matches, popular teams, user reviews and short guides to the game.
+- **Sign up and log in** with email and password or Google (Firebase Authentication), including password reset by email.
+- **Live dashboard** (logged-in users only):
+  - A scrollable row of current matches with each team's runs, wickets and overs
+  - **Matches** tab: recent and upcoming matches
+  - **Series** tab: every series with its ODI, T20 and Test match counts, with search
+  - **Players** tab: search any player and open their profile (role, batting and bowling style, date and place of birth)
+  - **News** tab: latest cricket headlines
+- Loading, empty and error states on every list, and a 404 page for unknown URLs.
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Technology | Used for |
+|---|---|
+| [React 18](https://react.dev/) (Create React App) | UI components and hooks |
+| [React Router 6](https://reactrouter.com/) | Pages: `/`, `/dashboard`, `/login`, `/registration` |
+| [Tailwind CSS 3](https://tailwindcss.com/) | Styling |
+| [Firebase Authentication](https://firebase.google.com/docs/auth) | User accounts |
+| [CricAPI](https://cricketdata.org/) | Matches, series and player data |
+| [NewsAPI](https://newsapi.org/) | Cricket news |
+| Jest + React Testing Library | Tests |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting started
 
-### `npm test`
+### 1. Install
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+You need [Node.js](https://nodejs.org/) 18 or newer.
 
-### `npm run build`
+```bash
+git clone <your-repo-url>
+cd CricketApp
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Add your keys
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Copy the example file and fill in your keys:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+cp .env.example .env
+```
 
-### `npm run eject`
+| Variable | Where to get it |
+|---|---|
+| `REACT_APP_CRICAPI_KEY` | Free account at [cricketdata.org](https://cricketdata.org/) |
+| `REACT_APP_NEWS_API_KEY` | Free account at [newsapi.org](https://newsapi.org/) |
+| `REACT_APP_FIREBASE_*` | See "Set up Firebase" below |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+`.env` is listed in `.gitignore`, so your keys are never committed. Restart `npm start` after changing it.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 3. Set up Firebase
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1. Create a project in the [Firebase console](https://console.firebase.google.com/).
+2. Go to **Build > Authentication > Sign-in method** and enable **Email/Password**. Enable **Google** too if you want the Google button to work.
+3. Go to **Project settings > Your apps**, add a **Web app**, and copy its config values into the `REACT_APP_FIREBASE_*` lines of `.env`.
+4. If you deploy the site, add its domain under **Authentication > Settings > Authorized domains**.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Without Firebase keys the site still runs, but login shows a "not set up" message and the dashboard can't be opened.
 
-## Learn More
+### 4. Run
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm start        # development server at http://localhost:3000
+npm test         # run the tests
+npm run build    # production build in /build
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project structure
 
-### Code Splitting
+```
+src/
+├── App.jsx                     # routes
+├── config.js                   # reads API keys from .env
+├── api/cricApi.js              # CricAPI fetch helper and useCricApi hook
+├── hooks/useDebouncedValue.js  # waits for typing to stop before searching
+├── utils/matchUtils.js         # matches team logos and scores by team name
+└── Screens/
+    ├── BackEnd/                # Firebase config, auth context, login, sign-up, protected route
+    ├── CricketScreens/         # dashboard: live matches, tabs, matches, series, players, news
+    ├── HomeScreens/            # home page sections, header and footer
+    ├── Components/             # shared components (EmptyState)
+    └── Assets/                 # images
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Notes
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Free API limits:** CricAPI's free plan allows a limited number of requests per day. Search boxes wait until you stop typing before calling the API, to save requests.
+- **NewsAPI only works on localhost on its free plan.** On a deployed site the News tab shows an error unless you upgrade the plan or call NewsAPI through your own server.
+- **Keys in the browser:** this is a front-end-only app, so the API keys are included in the built JavaScript and can be seen by visitors. That is normal for Firebase web config. For the CricAPI and NewsAPI keys, use a small backend or serverless function if you need to keep them private.
+- The home page's match results, teams and reviews are sample content. Live data is on the dashboard.

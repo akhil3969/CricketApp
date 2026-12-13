@@ -1,31 +1,36 @@
-import React from 'react'
-import HeaderNav from './Screens/HomeScreens/HeaderNav';
-import AllLiveMathces from './Screens/CricketScreens/AllLiveMathces';
+import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import HeaderBannerSection from './Screens/HomeScreens/HeaderBannerSection';
+import HeaderNav from './Screens/HomeScreens/HeaderNav';
+import HomePage from './Screens/HomeScreens/HomePage';
+import AllLiveMathces from './Screens/CricketScreens/AllLiveMathces';
 import Login from './Screens/BackEnd/Login';
 import SignUp from './Screens/BackEnd/SignUp';
-
+import { AuthProvider } from './Screens/BackEnd/AuthContext';
+import ProtectedRoute from './Screens/BackEnd/ProtectedRoute';
+import NotFound from './Screens/NotFound';
 
 function App() {
-
-  const myKey = "ur key";
-
-  return (
-
-
-    <Router>
-      <div className="">
-        <HeaderNav />
-        <Routes>
-          <Route path="/" element={<HeaderBannerSection />} />
-          <Route path="/dashboard" element={<AllLiveMathces myKey={myKey} />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/registration" element={<SignUp />} />
-        </Routes>
-      </div>
-    </Router>
-  );
+    return (
+        <AuthProvider>
+            <Router>
+                <HeaderNav />
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route
+                        path="/dashboard"
+                        element={
+                            <ProtectedRoute>
+                                <AllLiveMathces />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/registration" element={<SignUp />} />
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </Router>
+        </AuthProvider>
+    );
 }
 
 export default App;

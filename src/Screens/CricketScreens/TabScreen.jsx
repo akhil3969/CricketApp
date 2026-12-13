@@ -7,7 +7,6 @@ import News from './News';
 function TabScreen() {
 
     const [activeTab, setActiveTab] = useState('tab1');
-    const myKey = "ur key";
 
     const handleTabChangeHandler = (tab) => {
         setActiveTab(tab);
@@ -25,7 +24,7 @@ function TabScreen() {
                             }`}
                         onClick={() => handleTabChangeHandler('tab1')}
                     >
-                        Matchs List
+                        Matches
                     </button>
                     <button
                         className={`mr-2 px-4 py-2 rounded-lg shadow-md ${activeTab === 'tab2'
@@ -43,7 +42,7 @@ function TabScreen() {
                             }`}
                         onClick={() => handleTabChangeHandler('tab3')}
                     >
-                        Players Info
+                        Players
                     </button>
                     <button
                         className={`mr-2 px-4 py-2 rounded-lg shadow-md ${activeTab === 'tab4'
@@ -60,22 +59,22 @@ function TabScreen() {
                 <div className='w-full'>
                     {activeTab === 'tab1' && (
                         <div>
-                            <AllMatchsList myKey={myKey} />
+                            <AllMatchsList />
                         </div>
                     )}
                     {activeTab === 'tab2' && (
                         <div>
-                            <SeriesList myKey={myKey} />
+                            <SeriesList />
                         </div>
                     )}
                     {activeTab === 'tab3' && (
                         <div>
-                            <PlayersList myKey={myKey} />
+                            <PlayersList />
                         </div>
                     )}
                     {activeTab === 'tab4' && (
                         <div>
-                            <News myKey={myKey} />
+                            <News />
                         </div>
                     )}
                 </div>
