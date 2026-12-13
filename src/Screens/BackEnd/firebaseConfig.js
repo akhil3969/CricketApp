@@ -38,6 +38,10 @@ export function getAuthErrorMessage(error) {
             return 'Too many attempts. Please wait a moment and try again.';
         case 'auth/popup-closed-by-user':
             return 'Google sign-in was cancelled.';
+        case 'auth/configuration-not-found':
+            return 'Firebase Authentication is not set up. In the Firebase console, open Build > Authentication and click "Get started".';
+        case 'auth/operation-not-allowed':
+            return 'This sign-in method is turned off. Enable it in the Firebase console under Authentication > Sign-in method.';
         case 'auth/network-request-failed':
             return 'Network error. Check your internet connection.';
         default:
